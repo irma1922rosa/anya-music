@@ -1,6 +1,20 @@
-# Anya Music 2.2
+# Anya Music 2.3
 
-## Novo: traduzir a letra
+## Salvar vídeo com letra e baixar SRT
+
+No menu dos três pontinhos do player:
+
+- **Salvar vídeo com letra:** escolha o idioma, a proporção da tela e a qualidade antes de salvar.
+- **Trecho ou música inteira:** informe início e fim em segundos, `mm:ss` ou `hh:mm:ss`; também aceita vírgula decimal.
+- **Proporções:** quadrado 1:1, horizontal 16:9 ou 4:3, vertical 9:16 ou 3:4.
+- **Qualidades:** 240p, 360p, 480p, 720p e 1080p, a 30 fps. O lado menor define a qualidade: 720p vertical é 720×1280, horizontal é 1280×720.
+- **Formatos:** MP4 (H.264/AAC) ou WebM (VP8/Opus). WebM aparece em Android 10+ quando o aparelho oferece os codificadores necessários.
+- O vídeo usa título, artista, fonte, cores e fundo/capa ou papel de parede da letra. A exportação usa o áudio no tempo original.
+- **Baixar letra .srt:** exporte a letra original ou traduzida em UTF-8, com os tempos de cada linha; a original pode ficar junto da tradução.
+- Escolha a pasta no seletor de arquivos do Android. Há progresso e cancelamento na tela e na notificação.
+- Letras sem sincronização exigem importar um SRT ou aceitar explicitamente tempos aproximados.
+
+## Traduzir a letra
 
 1. Abra **Configurações > Letra > Escolher idioma**.
 2. Marque um ou dois idiomas e toque em **Salvar**. O primeiro marcado é o primeiro da alternância. **Trocar ordem** inverte os dois.
@@ -10,14 +24,14 @@
 
 A tradução automática é do Google Tradutor e pode conter erros. Os tempos de cada linha são preservados. As traduções concluídas são reutilizadas de um cache local limitado a 16 MB. A letra flutuante acompanha o idioma selecionado no player. Edição manual e SRT continuam alterando apenas a letra original. Se houver falha, a letra mostra uma mensagem e o botão **Tentar novamente**.
 
-Os arquivos desta edição estão na release 2.2 do Anya Music.
+Os arquivos desta edição estão na release 2.3 do Anya Music.
 
 
-Edição pessoal do InterTune 0.13.7, com o tema da Anya. Pacote `dev.iuri.anyatune`, versão 110. Android 7.0 ou mais recente, sem root, Shizuku ou Termux.
+Edição pessoal do InterTune 0.13.7, com o tema da Anya. Pacote `dev.iuri.anyatune`, versão 112. Android 7.0 ou mais recente, sem root, Shizuku ou Termux.
 
 ## Instalação e atualização
 
-Abra `Anya_Music_2.2.apk` pelo ZArchiver ou pelo gerenciador de arquivos. Autorize esse aplicativo a instalar APKs quando o Android pedir. Esta edição usa a mesma chave do Anya Music 1.0/2.0 e pode atualizá-lo mantendo os dados. Não desinstale a versão anterior para atualizar.
+Abra `Anya_Music_2.3.apk` pelo ZArchiver ou pelo gerenciador de arquivos. Autorize esse aplicativo a instalar APKs quando o Android pedir. Esta edição usa a mesma chave do Anya Music 1.0/2.0 e pode atualizá-lo mantendo os dados. Não desinstale a versão anterior para atualizar.
 
 ## Salvar em Download/Anya
 
@@ -66,10 +80,11 @@ Ao usar **Tocar a seguir** ou **Adicionar à fila**, o aviso aparece por **5 seg
 
 ## Verificação e código
 
-Os resultados da compilação, testes e verificação de assinatura acompanham o projeto privado. Os testes usam bytes aleatórios e sinais de diagnóstico, sem baixar músicas de terceiros. O funcionamento no aparelho, na conta real e sobre outros apps precisa ser conferido no Android; os testes de computador não substituem essa verificação.
+Os resultados da compilação, testes e verificação de assinatura acompanham o código-fonte público. Nesta edição, MP4 e SRT também foram verificados no Android 7 emulado; veja verification/2.3. Os testes usam bytes aleatórios e sinais de diagnóstico, sem baixar músicas de terceiros. O funcionamento no aparelho, na conta real e sobre outros apps precisa ser conferido no Android; os testes de computador não substituem essa verificação.
 
-Use `Anya_Music_2.2_Codigo_Fonte.zip` para publicar o código: esse pacote não contém a chave de assinatura. A chave original é guardada separadamente e não acompanha o código público. Mantenha `signing/` e `keystore.properties` privados; eles estão no `.gitignore`. O app mantém a licença GPL-3.0 e os créditos originais; o LAME mantém sua licença LGPL e seu código acompanha o projeto.
+Use `Anya_Music_2.3_Codigo_Fonte.zip` para publicar o código: esse pacote não contém a chave de assinatura. A chave original é guardada separadamente e não acompanha o código público. Mantenha `signing/` e `keystore.properties` privados; eles estão no `.gitignore`. O app mantém a licença GPL-3.0 e os créditos originais; o LAME mantém sua licença LGPL e seu código acompanha o projeto.
 
 ## Se a aba Pastas estiver vazia
 
 Abra **Pastas > Busca local** e confira **Ativar mídia local**. Em **Configurar locais de busca… > Adicionar uma nova pasta**, escolha as pastas com suas músicas e confirme. Toque em **Buscar**. Se o Android pedir acesso a músicas e áudio, permita e toque no botão de busca novamente. Aguarde a conclusão e volte à aba Pastas.
+

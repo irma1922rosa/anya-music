@@ -1,9 +1,23 @@
-# Anya Music 2.2
+# Anya Music 2.3
 
 Edição pessoal baseada no InterTune 0.13.7, revisão base `8b4bf34878aba334acaa972bbf8c1d5839e4a06b` (confira o histórico original da base). As mudanças de interface, download e recursos pessoais ficam principalmente em `app/src/main/java/com/dd3boh/outertune/anya`, com integrações no player, fila, letras, pesquisa e biblioteca.
 
 
-## Tradução da letra (edição 2.2)
+## Novidades da versão 2.3
+
+No menu dos três pontinhos do player:
+
+- **Salvar vídeo com letra:** escolha o idioma, a proporção da tela e a qualidade antes de salvar.
+- **Trecho ou música inteira:** informe início e fim em segundos, `mm:ss` ou `hh:mm:ss`; também aceita vírgula decimal.
+- **Proporções:** quadrado 1:1, horizontal 16:9 ou 4:3, vertical 9:16 ou 3:4.
+- **Qualidades:** 240p, 360p, 480p, 720p e 1080p, a 30 fps. O lado menor define a qualidade: 720p vertical é 720×1280, horizontal é 1280×720.
+- **Formatos:** MP4 (H.264/AAC) ou WebM (VP8/Opus). WebM aparece em Android 10+ quando o aparelho oferece os codificadores necessários.
+- O vídeo usa título, artista, fonte, cores e fundo/capa ou papel de parede da letra. A exportação usa o áudio no tempo original.
+- **Baixar letra .srt:** exporte a letra original ou traduzida em UTF-8, com os tempos de cada linha; a original pode ficar junto da tradução.
+- Escolha a pasta no seletor de arquivos do Android. Há progresso e cancelamento na tela e na notificação.
+- Letras sem sincronização exigem importar um SRT ou aceitar explicitamente tempos aproximados.
+
+## Tradução da letra
 
 Em **Configurações > Letra > Escolher idioma**, selecione um ou dois idiomas. A ordem escolhida define o ciclo do botão da letra ao lado do coração:
 
@@ -14,7 +28,7 @@ Em **Configurações > Letra > Escolher idioma**, selecione um ou dois idiomas. 
 
 A tradução e a identificação do idioma usam Google ML Kit no aparelho, com modelos baixados no primeiro uso. O padrão exige Wi-Fi, com opção de usar dados móveis. Não é necessária uma chave de API. As linhas, tempos e letra original são preservados; a ordem das palavras traduzidas não reutiliza tempos de palavras da original. A letra flutuante segue o idioma escolhido. Um cache privado por conteúdo evita traduzir novamente a mesma letra.
 
-Os SDKs Google têm termos próprios; veja `TRANSLATION_NOTICES.md` e a lista de bibliotecas no aplicativo. Esta edição integra os arquivos da release 2.2. Os relatórios antigos em `verification` correspondem à versão 2.1; os novos ficam em `verification/2.2`.
+Os SDKs Google têm termos próprios; veja `TRANSLATION_NOTICES.md` e a lista de bibliotecas no aplicativo. Esta edição integra os arquivos da release 2.3. Os relatórios antigos em `verification` correspondem à versão 2.1; os novos ficam em `verification/2.3`.
 
 ## Compilar o APK
 
@@ -27,7 +41,7 @@ chmod +x gradlew
 
 O resultado fica em `app/build/outputs/apk/core/userdebug`. O APK distribuído foi assinado novamente com a mesma chave via apksigner 35.0.0, habilitando as assinaturas v1, v2 e v3; assinatura e alinhamento de 16 KiB foram conferidos depois. A variante `coreUserdebug` usa `DEBUG=false` e `PREVIEW_FEATURES=false`, mantendo o comportamento de produção. O APK inclui ARM64, ARMv7, x86 e x86_64 e exige Android 7.0 ou mais recente.
 
-Este projeto privado contém `signing/anya-music.p12`, `signing/password.txt` e `keystore.properties`, que mantêm a assinatura da edição Anya. Guarde-os de forma privada. Essas pastas e arquivos estão no `.gitignore`; retire-os de qualquer arquivo que vá publicar. Para futuras atualizações, mantenha a chave, o pacote `dev.iuri.anyatune` e aumente o `versionCode`.
+O pacote público de fontes exclui a chave privada e os arquivos de assinatura. Para compilar com sua própria chave, crie o seu keystore.properties local. Para futuras atualizações de uma instalação, mantenha a mesma chave e o pacote dev.iuri.anyatune, aumentando o versionCode.
 
 O R8/D8 está fixado em 8.13.19 para os metadados Kotlin das dependências. O código usa as bibliotecas nativas TagLib já incluídas em `taglib/src/main/jniLibs`, sem precisar de NDK para a compilação normal desta variante.
 
@@ -75,8 +89,9 @@ Os resultados JUnit, assinatura, requisitos do APK e medições do computador fi
 
 O guia de uso fica em `Anya_Music_Guia.md`. O app mantém a licença GPL-3.0 e os créditos originais. O LAME mantém a licença LGPL-2.1-ou-posterior; veja `native/NOTICE.md` e `native/lame-3.100/COPYING`.
 
-## Verificação da edição 2.2
+## Verificação da edição 2.3
 
-108 testes aprovados, incluindo 19 novos testes da alternância e dos modelos de exibição, com backend de tradução simulado. Veja `verification/2.2` para o escopo, resultados e limites. O APK usa compressão ZIP das bibliotecas nativas; Android extrai somente a arquitetura do aparelho. As quatro arquiteturas são mantidas.
+74 testes unitários aprovados, incluindo 33 novos. MP4 em quatro combinações de proporção/resolução e SRT pelo serviço foram verificados no Android 7 emulado; os vídeos também passaram por ffprobe e ffmpeg. WebM e modelos reais de tradução não foram executados nesse ambiente. Veja verification/2.3 para o escopo e os resultados.
 
-Em ambientes com memória limitada, compile com um worker e `-Pkotlin.compiler.execution.strategy=in-process`. O APK entregue foi compilado com heap de 3,5 GB; isso é uma configuração do computador de compilação, não um requisito de memória do celular.
+O teste Android está em app/src/androidTest/java/com/dd3boh/outertune/anya/AnyaExportRuntimeChecks.kt e usa apenas silêncio e frases de diagnóstico.
+

@@ -1,10 +1,24 @@
-# Anya Music 2.2
+# Anya Music 2.3
 
 Player para Android com tema da Anya, baseado no [InterTune 0.13.7](https://github.com/ItzSkyeYT/InterTune/tree/v0.13.7).
 
-**[Baixar o APK 2.2](https://github.com/irma1922rosa/anya-music/releases/download/v2.2/Anya_Music_2.2.apk)** · [Release e arquivos](https://github.com/irma1922rosa/anya-music/releases/tag/v2.2) · [Código-fonte completo](https://github.com/irma1922rosa/anya-music/releases/download/v2.2/Anya_Music_2.2_Codigo_Fonte.zip)
+**[Baixar o APK 2.3](https://github.com/irma1922rosa/anya-music/releases/download/v2.3/Anya_Music_2.3.apk)** · [Release e arquivos](https://github.com/irma1922rosa/anya-music/releases/tag/v2.3) · [Código-fonte completo](https://github.com/irma1922rosa/anya-music/releases/download/v2.3/Anya_Music_2.3_Codigo_Fonte.zip)
 
-## Novidades da versão 2.2
+## Novidades da versão 2.3
+
+No menu dos três pontinhos do player:
+
+- **Salvar vídeo com letra:** escolha o idioma, a proporção da tela e a qualidade antes de salvar.
+- **Trecho ou música inteira:** informe início e fim em segundos, `mm:ss` ou `hh:mm:ss`; também aceita vírgula decimal.
+- **Proporções:** quadrado 1:1, horizontal 16:9 ou 4:3, vertical 9:16 ou 3:4.
+- **Qualidades:** 240p, 360p, 480p, 720p e 1080p, a 30 fps. O lado menor define a qualidade: 720p vertical é 720×1280, horizontal é 1280×720.
+- **Formatos:** MP4 (H.264/AAC) ou WebM (VP8/Opus). WebM aparece em Android 10+ quando o aparelho oferece os codificadores necessários.
+- O vídeo usa título, artista, fonte, cores e fundo/capa ou papel de parede da letra. A exportação usa o áudio no tempo original.
+- **Baixar letra .srt:** exporte a letra original ou traduzida em UTF-8, com os tempos de cada linha; a original pode ficar junto da tradução.
+- Escolha a pasta no seletor de arquivos do Android. Há progresso e cancelamento na tela e na notificação.
+- Letras sem sincronização exigem importar um SRT ou aceitar explicitamente tempos aproximados.
+
+## Tradução de letras
 
 Em **Configurações > Letra > Escolher idioma**, selecione um ou dois idiomas na ordem desejada:
 
@@ -26,6 +40,7 @@ Os MP3 já salvos continuam disponíveis. O APK mantém a assinatura das versõe
 
 ## Recursos
 
+- Exportação de vídeo com letra e de legenda SRT pelo menu do player.
 - Pasta padrão `Download/Anya`, com opção de escolher outra pasta nas configurações.
 - Downloads com até seis intervalos HTTP em paralelo quando o servidor permite; alternativa sequencial automática.
 - Playlists do YouTube da conta, download de uma playlist ou de todas, progresso em porcentagem, nome da faixa e cancelamento que preserva os arquivos concluídos.
@@ -37,31 +52,34 @@ Os MP3 já salvos continuam disponíveis. O APK mantém a assinatura das versõe
 
 ## Instalação
 
-Requer **Android 7.0 ou superior**. O APK inclui ARM64, ARMv7, x86 e x86_64. Baixe `Anya_Music_2.2.apk` na release e instale por cima da versão anterior para atualizar.
+Requer **Android 7.0 ou superior**. O APK inclui ARM64, ARMv7, x86 e x86_64. Baixe `Anya_Music_2.3.apk` na release e instale por cima da versão anterior para atualizar.
 
 A primeira gravação em uma pasta escolhida exige conceder acesso pelo seletor de pastas do Android. Consulte o [guia de uso](Anya_Music_Guia.md).
 
 ## Código e compilação
 
-O projeto completo está no anexo **`Anya_Music_2.2_Codigo_Fonte.zip` da release**. Os arquivos automáticos “Source code (zip/tar.gz)” do GitHub contêm somente este repositório de distribuição.
+O projeto completo está no anexo **`Anya_Music_2.3_Codigo_Fonte.zip` da release**. Os arquivos automáticos “Source code (zip/tar.gz)” do GitHub contêm somente este repositório de distribuição.
 
 O código público não contém a chave privada de assinatura. Para compilar com sua própria chave, consulte [BUILDING.md](BUILDING.md). O ZIP inclui as alterações, dependências nativas e relatórios correspondentes ao APK.
 
 ## Verificação
 
-- 108 testes automatizados aprovados, incluindo 19 novos testes da alternância, cancelamento e exibição das traduções, sem falhas, erros ou testes ignorados.
-- Os testes de tradução usam um backend simulado; a execução dos modelos no celular não foi verificada no ambiente de compilação.
-- Validação com sinais de diagnóstico: pacotes AAC/Opus preservados, capa e tags presentes, decodificação conferida com ffprobe/ffmpeg.
-- Assinaturas v1/v2/v3 e alinhamento de 16 KiB verificados.
-- O ambiente de compilação não realizou teste no aparelho nem download real do YouTube. Os relatórios da 2.2 estão em `verification/2.2` no código-fonte; os demais registram a compilação anterior.
+- **74 testes unitários aprovados**, incluindo 33 novos testes de recorte, tempos, idiomas, legendas e dimensões, sem falhas, erros ou testes ignorados.
+- APK instalado em **Android 7.0 emulado**. A instrumentação gerou MP4 horizontal 360p, vertical 720p, quadrado 1080p e música inteira 240p, conferindo áudio, imagem, resolução e duração.
+- O serviço gravou SRT UTF-8 com os tempos esperados. Os quatro vídeos foram analisados com ffprobe e decodificados com ffmpeg.
+- WebM não estava disponível no Android 7 utilizado; a execução em Android 10+ ainda precisa de conferência. A opção depende dos codificadores do aparelho.
+- Os testes de tradução usam backend simulado. Não foram baixadas músicas nem executados modelos reais de tradução nesta validação.
+- Assinaturas v1/v2/v3 e alinhamento de 16 KiB verificados; as 32 bibliotecas nativas foram conferidas byte a byte contra as entradas da compilação.
+- Relatórios atuais em `verification/2.3` no código-fonte; os relatórios anteriores registram suas respectivas versões.
 
 SHA-256 do APK:
 
 ```text
-b051e56fbe09be974631172766e0d86f24461e425034e468e63b46232168615c
+39849cce79b6ce0efb9c29ac7d40286285dfd3da438aadd47513aa7b74ef5ebe
 ```
 
 ## Licença e créditos
 
 A base mantém a licença [GPL-3.0](LICENSE) e os créditos do InterTune e dos projetos de origem. A biblioteca opcional LAME mantém a licença LGPL-2.1-ou-posterior; suas fontes e avisos acompanham o ZIP. A tradução usa Google ML Kit e Google Play Services, que têm termos próprios; consulte [os avisos de tradução](TRANSLATION_NOTICES.md). O Anya Music é um projeto independente.
+
 

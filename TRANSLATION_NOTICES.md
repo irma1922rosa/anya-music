@@ -1,4 +1,4 @@
-# Tradução da letra — Anya Music 2.2
+# Tradução da letra — Anya Music 2.3
 
 Esta edição pessoal integra Google ML Kit Translation e Language Identification. A tradução automática utiliza os modelos do Google Tradutor e pode conter erros; a qualidade depende dos idiomas e do texto. O Google não oferece garantias sobre precisão ou adequação das traduções. A letra original permanece disponível e não é substituída pela tradução no banco de dados.
 
@@ -12,3 +12,4 @@ Os modelos necessários são baixados no primeiro uso (aproximadamente 30 MB por
 - A folha oficial de atribuição incluída no app foi obtida em https://docs.cloud.google.com/static/translate/images/text-attribution.png . O app apresenta a primeira marca colorida, sem modificar seus elementos.
 
 A base do projeto mantém sua licença GPL-3.0 e os créditos existentes. Os SDKs Google ML Kit e Google Play Services têm termos próprios e constam na lista de bibliotecas do app. Os avisos correspondem à compilação distribuída nesta release.
+
