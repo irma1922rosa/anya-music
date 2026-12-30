@@ -1,10 +1,23 @@
-# Anya Music 2.1
+# Anya Music 2.2
+
+## Novo: traduzir a letra
+
+1. Abra **Configurações > Letra > Escolher idioma**.
+2. Marque um ou dois idiomas e toque em **Salvar**. O primeiro marcado é o primeiro da alternância. **Trocar ordem** inverte os dois.
+3. No player, toque no botão da letra ao lado do coração: **original → 1º idioma → 2º idioma (se escolhido) → desativada**. O próximo toque recomeça na original.
+4. Ative **Tradução embaixo da original** para ver as duas juntas. Desative para ver somente a tradução nos modos de idioma. O modo original sempre permanece disponível.
+5. Na primeira tradução, conecte ao Wi-Fi para baixar os modelos (cerca de 30 MB por idioma necessário). Para permitir a rede móvel, desative **Baixar idiomas somente no Wi-Fi**. Depois de baixados, os idiomas funcionam sem internet quando a letra original estiver disponível.
+
+A tradução automática é do Google Tradutor e pode conter erros. Os tempos de cada linha são preservados. As traduções concluídas são reutilizadas de um cache local limitado a 16 MB. A letra flutuante acompanha o idioma selecionado no player. Edição manual e SRT continuam alterando apenas a letra original. Se houver falha, a letra mostra uma mensagem e o botão **Tentar novamente**.
+
+Os arquivos desta edição estão na release 2.2 do Anya Music.
+
 
 Edição pessoal do InterTune 0.13.7, com o tema da Anya. Pacote `dev.iuri.anyatune`, versão 110. Android 7.0 ou mais recente, sem root, Shizuku ou Termux.
 
 ## Instalação e atualização
 
-Abra `Anya_Music_2.1.apk` pelo ZArchiver ou pelo gerenciador de arquivos. Autorize esse aplicativo a instalar APKs quando o Android pedir. Esta edição usa a mesma chave do Anya Music 1.0/2.0 e pode atualizá-lo mantendo os dados. Não desinstale a versão anterior para atualizar.
+Abra `Anya_Music_2.2.apk` pelo ZArchiver ou pelo gerenciador de arquivos. Autorize esse aplicativo a instalar APKs quando o Android pedir. Esta edição usa a mesma chave do Anya Music 1.0/2.0 e pode atualizá-lo mantendo os dados. Não desinstale a versão anterior para atualizar.
 
 ## Salvar em Download/Anya
 
@@ -55,4 +68,8 @@ Ao usar **Tocar a seguir** ou **Adicionar à fila**, o aviso aparece por **5 seg
 
 Os resultados da compilação, testes e verificação de assinatura acompanham o projeto privado. Os testes usam bytes aleatórios e sinais de diagnóstico, sem baixar músicas de terceiros. O funcionamento no aparelho, na conta real e sobre outros apps precisa ser conferido no Android; os testes de computador não substituem essa verificação.
 
-Use `Anya_Music_Codigo_Fonte.zip` para publicar o código: esse pacote não contém a chave de assinatura. A chave de assinatura original é mantida separadamente para futuras atualizações. Mantenha `signing/` e `keystore.properties` privados; eles estão no `.gitignore`. O app mantém a licença GPL-3.0 e os créditos originais; o LAME mantém sua licença LGPL e seu código acompanha o projeto.
+Use `Anya_Music_2.2_Codigo_Fonte.zip` para publicar o código: esse pacote não contém a chave de assinatura. A chave original é guardada separadamente e não acompanha o código público. Mantenha `signing/` e `keystore.properties` privados; eles estão no `.gitignore`. O app mantém a licença GPL-3.0 e os créditos originais; o LAME mantém sua licença LGPL e seu código acompanha o projeto.
+
+## Se a aba Pastas estiver vazia
+
+Abra **Pastas > Busca local** e confira **Ativar mídia local**. Em **Configurar locais de busca… > Adicionar uma nova pasta**, escolha as pastas com suas músicas e confirme. Toque em **Buscar**. Se o Android pedir acesso a músicas e áudio, permita e toque no botão de busca novamente. Aguarde a conclusão e volte à aba Pastas.

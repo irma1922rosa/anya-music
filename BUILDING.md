@@ -1,6 +1,20 @@
-# Anya Music 2.1
+# Anya Music 2.2
 
 Edição pessoal baseada no InterTune 0.13.7, revisão base `8b4bf34878aba334acaa972bbf8c1d5839e4a06b` (confira o histórico original da base). As mudanças de interface, download e recursos pessoais ficam principalmente em `app/src/main/java/com/dd3boh/outertune/anya`, com integrações no player, fila, letras, pesquisa e biblioteca.
+
+
+## Tradução da letra (edição 2.2)
+
+Em **Configurações > Letra > Escolher idioma**, selecione um ou dois idiomas. A ordem escolhida define o ciclo do botão da letra ao lado do coração:
+
+- Um idioma: desativada → original → primeiro idioma → desativada.
+- Dois idiomas: desativada → original → primeiro idioma → segundo idioma → desativada.
+
+**Tradução embaixo da original** ligada mostra as duas nos modos traduzidos; desligada mostra somente a tradução. O modo original sempre mostra a letra original.
+
+A tradução e a identificação do idioma usam Google ML Kit no aparelho, com modelos baixados no primeiro uso. O padrão exige Wi-Fi, com opção de usar dados móveis. Não é necessária uma chave de API. As linhas, tempos e letra original são preservados; a ordem das palavras traduzidas não reutiliza tempos de palavras da original. A letra flutuante segue o idioma escolhido. Um cache privado por conteúdo evita traduzir novamente a mesma letra.
+
+Os SDKs Google têm termos próprios; veja `TRANSLATION_NOTICES.md` e a lista de bibliotecas no aplicativo. Esta edição integra os arquivos da release 2.2. Os relatórios antigos em `verification` correspondem à versão 2.1; os novos ficam em `verification/2.2`.
 
 ## Compilar o APK
 
@@ -13,7 +27,7 @@ chmod +x gradlew
 
 O resultado fica em `app/build/outputs/apk/core/userdebug`. O APK distribuído foi assinado novamente com a mesma chave via apksigner 35.0.0, habilitando as assinaturas v1, v2 e v3; assinatura e alinhamento de 16 KiB foram conferidos depois. A variante `coreUserdebug` usa `DEBUG=false` e `PREVIEW_FEATURES=false`, mantendo o comportamento de produção. O APK inclui ARM64, ARMv7, x86 e x86_64 e exige Android 7.0 ou mais recente.
 
-Este pacote público não contém a chave de assinatura. Para compilar a variante de produção, copie `keystore.properties.example` para `keystore.properties` e configure uma chave própria. Para atualizar um Anya Music já instalado é necessário usar a chave original, preservada separadamente no projeto privado. Mantenha os arquivos de assinatura privados; eles estão no `.gitignore`.
+Este projeto privado contém `signing/anya-music.p12`, `signing/password.txt` e `keystore.properties`, que mantêm a assinatura da edição Anya. Guarde-os de forma privada. Essas pastas e arquivos estão no `.gitignore`; retire-os de qualquer arquivo que vá publicar. Para futuras atualizações, mantenha a chave, o pacote `dev.iuri.anyatune` e aumente o `versionCode`.
 
 O R8/D8 está fixado em 8.13.19 para os metadados Kotlin das dependências. O código usa as bibliotecas nativas TagLib já incluídas em `taglib/src/main/jniLibs`, sem precisar de NDK para a compilação normal desta variante.
 
@@ -60,3 +74,9 @@ Os testes de transferência usam bytes aleatórios e um servidor simulado. Os te
 Os resultados JUnit, assinatura, requisitos do APK e medições do computador ficam em `verification`. O benchmark de computador não mede o Moto G24, a rede ou o YouTube. Login real, permissões do aparelho, reprodução, reverse e sobreposição precisam de conferência no Android.
 
 O guia de uso fica em `Anya_Music_Guia.md`. O app mantém a licença GPL-3.0 e os créditos originais. O LAME mantém a licença LGPL-2.1-ou-posterior; veja `native/NOTICE.md` e `native/lame-3.100/COPYING`.
+
+## Verificação da edição 2.2
+
+108 testes aprovados, incluindo 19 novos testes da alternância e dos modelos de exibição, com backend de tradução simulado. Veja `verification/2.2` para o escopo, resultados e limites. O APK usa compressão ZIP das bibliotecas nativas; Android extrai somente a arquitetura do aparelho. As quatro arquiteturas são mantidas.
+
+Em ambientes com memória limitada, compile com um worker e `-Pkotlin.compiler.execution.strategy=in-process`. O APK entregue foi compilado com heap de 3,5 GB; isso é uma configuração do computador de compilação, não um requisito de memória do celular.
