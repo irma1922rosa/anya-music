@@ -4,6 +4,16 @@ Player para Android com tema da Anya, baseado no [InterTune 0.13.7](https://gith
 
 **[Baixar o APK 2.3](https://github.com/irma1922rosa/anya-music/releases/download/v2.3/Anya_Music_2.3.apk)** · [Release e arquivos](https://github.com/irma1922rosa/anya-music/releases/tag/v2.3) · [Código-fonte completo](https://github.com/irma1922rosa/anya-music/releases/download/v2.3/Anya_Music_2.3_Codigo_Fonte.zip)
 
+## Android TV · 2.3-TV.1
+
+**[Baixar o APK para Android TV](https://github.com/irma1922rosa/anya-music/releases/download/v2.3-tv.1/Anya_Music_TV_2.3.apk)** · [Release TV](https://github.com/irma1922rosa/anya-music/releases/tag/v2.3-tv.1) · [Código-fonte TV](https://github.com/irma1922rosa/anya-music/releases/download/v2.3-tv.1/Anya_Music_TV_2.3_Codigo_Fonte.zip)
+
+Edição para **Android TV / Google TV 7.0 ou superior**, com interface horizontal, controle remoto, foco visível e ARMv7/ARM64/x86/x86_64 no mesmo APK (17,6 MB). Inclui os recursos da base 2.3, como reverse, timer, letras, exportação de vídeo e SRT, playlists, downloads e pastas/USB.
+
+A tradução TV usa **MyMemory online**, opcional, com limite gratuito anunciado de **5.000 caracteres por dia** e cache local. A identificação de idioma roda no aparelho. Pacote `dev.iuri.anyatune.tv`, versão `2.3-TV.1`, código 113, com biblioteca e sessão próprias.
+
+**14 verificações aprovadas em Android TV 7 emulado**, incluindo áudio em 48 kHz, controle remoto, reverse, timer, letras, SRT e MP4 com áudio. As TVs físicas TCL não estavam disponíveis para teste. Consulte o [guia TV](Anya_Music_TV_Guia.md), [compilação TV](BUILDING_TV.md), [avisos da tradução TV](TRANSLATION_NOTICES_TV.md) e [hashes TV](SHA256SUMS_TV.txt).
+
 ## Novidades da versão 2.3
 
 No menu dos três pontinhos do player:
